@@ -11,9 +11,8 @@ typedef struct {
 int constroiIndice(char *arquivoDados, char *arquivoIndice) {
     FILE *dados = fopen(arquivoDados, "rb");
 
-    if (dados == NULL) {
+    if (dados == NULL)
         return 0;
-    }
 
     void *arvore = openTree(arquivoIndice);
 
@@ -25,20 +24,11 @@ int constroiIndice(char *arquivoDados, char *arquivoIndice) {
     Registro r;
     long offset;
 
-    while (1) {
-        offset = ftell(dados);
+    offset = ftell(dados);
 
-        if (offset == -1) {
-            closeTree(arvore);
-            fclose(dados);
-            return 0;
-        }
-
-        if (fread(&r, sizeof(Registro), 1, dados) != 1) {
-            break;
-        }
-
+    while (fread(&r, sizeof(Registro), 1, dados) == 1) {
         insertKey(arvore, r.chave, offset);
+        offset = ftell(dados);
     }
 
     bool erro = ferror(dados);
