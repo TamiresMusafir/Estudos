@@ -13,7 +13,7 @@ int constroiIndice(char *arquivoDados, char *arquivoIndice) {
 
     if (dados == NULL) {
         fprintf(stderr, "Erro ao abrir arquivo de dados!\n");
-        return 0;
+        return 1;
     }
 
     void *arvore = openTree(arquivoIndice);
@@ -21,7 +21,7 @@ int constroiIndice(char *arquivoDados, char *arquivoIndice) {
     if (arvore == NULL) {
         fprintf(stderr, "Erro ao abrir arvore B+!\n");
         fclose(dados);
-        return 0;
+        return 1;
     }
 
     Registro r;
@@ -35,5 +35,5 @@ int constroiIndice(char *arquivoDados, char *arquivoIndice) {
     closeTree(arvore);
     fclose(dados);
 
-    return 1;
+    return 0;
 }
